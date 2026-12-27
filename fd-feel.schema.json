@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FD 타격감 묶음",
+  "description": "FD PC 에임 연습장의 타격감 설정. 칸 설명은 README.md",
+  "type": "object",
+  "required": [
+    "format",
+    "version"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "format": {
+      "const": "fd-feel"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "description": "묶음 이름",
+      "type": "string",
+      "maxLength": 40
+    },
+    "author": {
+      "description": "만든 사람 별명",
+      "type": "string",
+      "maxLength": 40
+    },
+    "sound": {
+      "description": "소리",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "body_sound": {
+          "description": "몸을 맞혔을 때",
+          "anyOf": [
+            {
+              "enum": [
+                "fd-vest",
+                "fd-tap",
+                "off"
+              ]
+            },
+            {
+              "$ref": "#/$defs/file"
+            }
+          ],
+          "default": "fd-vest"
+        },
+        "head_sound": {
+          "description": "머리를 맞혔을 때",
+          "anyOf": [
+            {
+              "enum": [
+                "fd-helmet",
+                "fd-bell",
+                "off"
+              ]
+            },
+            {
+              "$ref": "#/$defs/file"
+            }
+          ],
+          "default": "fd-helmet"
+        },
+        "kill_chime": {
+          "description": "쓰러뜨렸을 때 겹치는 소리",
+          "anyOf": [
+            {
+              "enum": [
+                "fd-chime",
+                "fd-blip",
+                "off"
+              ]
+            },
+            {
+              "$ref": "#/$defs/file"
+            }
+          ],
+          "default": "fd-chime"
+        },
+        "gun_sound": {
+          "description": "모든 총의 쏘는 소리. null 이면 앱이 셈한 소리",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/file"
+            }
+          ],
+          "default": null
+        },
+        "guns": {
+          "description": "총 하나만 다른 소리로: \"총 이름표\": \"파일 이름\"",
+          "type": "object",
+          "maxProperties": 200,
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,40}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/file"
+          }
+        },
+        "volume": {
+          "description": "맞힘 소리 전체 크기",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 1
+        },
+        "pitch_random": {
+          "description": "맞을 때마다 높낮이를 조금씩 다르게",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.3,
+          "default": 0.04
+        }
+      }
+    },
+    "hit": {
+      "description": "맞은 자리",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "spark_intensity": {
+          "description": "불똥과 번쩍임의 세기",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 1
+        },
+        "particle_count": {
+          "description": "튀는 조각 수(머리 기준)",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60,
+          "default": 26
+        },
+        "head_scale": {
+          "description": "머리에 맞았을 때의 크기: 몸에 맞았을 때의 몇 배('화려한 헤드샷'을 켰을 때)",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 4,
+          "default": 2.5
+        },
+        "burst_ms": {
+          "description": "피 · 불똥 · 조각이 공중에 보이는 시간(천분의 1초). 지나면 사라지고 바닥 자국만 남아요",
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 1000,
+          "default": 220
+        },
+        "color_head": {
+          "description": "머리 맞힘 색",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffb84d"
+        },
+        "color_body": {
+          "description": "몸 맞힘 색",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#ffd98a"
+        },
+        "color_blood": {
+          "description": "피 색",
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$",
+          "default": "#a50f12"
+        }
+      }
+    },
+    "body": {
+      "description": "표적",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "ragdoll_enabled": {
+          "description": "맞으면 쓰러질지",
+          "type": "boolean",
+          "default": true
+        },
+        "armor_break": {
+          "description": "헬멧의 턱 끈 · 조끼의 어깨끈과 옆구리 고리에 맞으면 끊어져 떨어질지(다른 데는 구멍만 뚫려요)",
+          "type": "boolean",
+          "default": true
+        },
+        "cloth_tear": {
+          "description": "옷에 총알 구멍이 나고 옷 조각이 튈지",
+          "type": "boolean",
+          "default": true
+        },
+        "blood_amount": {
+          "description": "피의 양. 0 이면 안 나와요",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2,
+          "default": 1
+        },
+        "ragdoll_fade_ms": {
+          "description": "맞은 뒤 다 사라질 때까지(1000 = 1초)",
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 3000,
+          "default": 850
+        },
+        "target_hp": {
+          "description": "표적 체력. 점수가 없는 자유 사격장에서만 써요",
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000,
+          "default": 100
+        },
+        "head_multiplier": {
+          "description": "머리 피해가 몸의 몇 배인지. null 이면 그 총의 진짜 값. 자유 사격장에서만 써요",
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 1,
+          "maximum": 20,
+          "default": null
+        }
+      }
+    },
+    "camera": {
+      "description": "총과 화면",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "gun_kick_scale": {
+          "description": "쏠 때 손에 든 총이 튀는 정도",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 1
+        },
+        "screen_shake": {
+          "description": "화면 흔들림. 조준점은 안 움직여요. 0 을 권해요",
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0
+        }
+      }
+    }
+  },
+  "$defs": {
+    "file": {
+      "type": "string",
+      "maxLength": 65,
+      "pattern": "^[a-zA-Z0-9가-힣][a-zA-Z0-9가-힣 _.()-]{0,60}\\.([wW][aA][vV]|[mM][pP]3|[oO][gG][gG])$",
+      "description": "소리 파일 이름(.wav · .mp3 · .ogg)"
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "../fd-feel.schema.json",
+  "format": "fd-feel",
+  "version": 1,
+  "name": "FD 기본",
+  "author": "Finger Deal",
+  "sound": {
+    "body_sound": "fd-vest",
+    "head_sound": "fd-helmet",
+    "kill_chime": "fd-chime",
+    "gun_sound": null,
+    "guns": {},
+    "volume": 1,
+    "pitch_random": 0.04
+  },
+  "hit": {
+    "spark_intensity": 1,
+    "particle_count": 26,
+    "head_scale": 2.5,
+    "burst_ms": 220,
+    "color_head": "#ffb84d",
+    "color_body": "#ffd98a",
+    "color_blood": "#a50f12"
+  },
+  "body": {
+    "ragdoll_enabled": true,
+    "armor_break": true,
+    "cloth_tear": true,
+    "blood_amount": 1,
+    "ragdoll_fade_ms": 850,
+    "target_hp": 100,
+    "head_multiplier": null
+  },
+  "camera": {
+    "gun_kick_scale": 1,
+    "screen_shake": 0
+  }
+}

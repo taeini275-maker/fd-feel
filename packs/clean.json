@@ -1,0 +1,38 @@
+{
+  "$schema": "../fd-feel.schema.json",
+  "format": "fd-feel",
+  "version": 1,
+  "name": "대회용 깔끔",
+  "author": "Finger Deal",
+  "sound": {
+    "body_sound": "fd-tap",
+    "head_sound": "fd-bell",
+    "kill_chime": "off",
+    "gun_sound": null,
+    "guns": {},
+    "volume": 1,
+    "pitch_random": 0
+  },
+  "hit": {
+    "spark_intensity": 0.3,
+    "particle_count": 6,
+    "head_scale": 2.5,
+    "burst_ms": 220,
+    "color_head": "#ffb84d",
+    "color_body": "#ffd98a",
+    "color_blood": "#a50f12"
+  },
+  "body": {
+    "ragdoll_enabled": false,
+    "armor_break": false,
+    "cloth_tear": false,
+    "blood_amount": 0,
+    "ragdoll_fade_ms": 850,
+    "target_hp": 100,
+    "head_multiplier": null
+  },
+  "camera": {
+    "gun_kick_scale": 0.6,
+    "screen_shake": 0
+  }
+}
